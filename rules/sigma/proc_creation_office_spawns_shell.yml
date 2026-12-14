@@ -1,0 +1,42 @@
+title: Office ou leitor de PDF abrindo shell/interpretador
+id: 59104963-03ae-4b80-af96-97bc66bb942b
+status: experimental
+description: >
+  Documento malicioso (macro, template remoto, exploit) quase sempre termina com o
+  processo do Office/PDF criando um cmd, powershell ou LOLBin como filho.
+author: Paulo Douglas
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1204.002
+  - attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_pai:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\MSPUB.EXE'
+      - '\AcroRd32.exe'
+      - '\Acrobat.exe'
+      - '\FoxitPDFReader.exe'
+  selection_filho:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+      - '\certutil.exe'
+      - '\bitsadmin.exe'
+      - '\msdt.exe'
+  condition: selection_pai and selection_filho
+falsepositives:
+  - Suplementos corporativos do Office (raros; documente a exceção)
+level: high

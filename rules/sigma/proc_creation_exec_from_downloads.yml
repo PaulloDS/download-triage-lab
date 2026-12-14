@@ -1,0 +1,33 @@
+title: Execução de binário a partir da pasta Downloads ou de mídia montada (ISO/VHD)
+id: f70de8fd-4f45-415a-b862-05776f19a81d
+status: experimental
+description: >
+  Detecta processos iniciados a partir de Downloads, Temp de descompactação ou de uma
+  unidade montada a partir de ISO — o primeiro clique de quase toda infecção por download.
+author: Paulo Douglas
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1204.002
+  - attack.defense-evasion
+  - attack.t1553.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_pasta:
+    Image|contains:
+      - '\Downloads\'
+      - '\AppData\Local\Temp\Rar$'
+      - '\AppData\Local\Temp\7z'
+      - '\AppData\Local\Temp\Temp1_'
+  selection_ext:
+    Image|endswith:
+      - '.exe'
+      - '.scr'
+      - '.com'
+      - '.pif'
+  condition: selection_pasta and selection_ext
+falsepositives:
+  - Instaladores legítimos baixados pelo usuário (valide assinatura e hash; o evento 1 do Sysmon não traz o status da assinatura)
+level: medium

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Amostras geradas e qualquer amostra real NUNCA vão para o repositório
+samples/geradas/
+samples/reais/
+*.desarmado
+*.ndjson
+!case-studies/saida/eventos.ndjson

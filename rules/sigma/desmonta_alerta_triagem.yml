@@ -1,0 +1,28 @@
+title: Desmonta classificou um download como suspeito ou de alto risco
+id: 42803175-2b64-47a0-9231-7b0f230b0fe8
+status: experimental
+description: >
+  Consome os eventos NDJSON que o "desmonta watch" grava (campos ECS) e alerta quando a
+  pontuação de risco passa de 25. Integra a ferramenta ao SIEM (Elastic/Splunk/Wazuh).
+author: Paulo Douglas
+date: 2026-12-14
+tags:
+  - attack.initial-access
+  - attack.t1566
+logsource:
+  product: desmonta
+  service: triagem
+detection:
+  selection:
+    event.module: desmonta
+    event.risk_score|gte: 25
+  condition: selection
+fields:
+  - file.path
+  - file.hash.sha256
+  - desmonta.veredito
+  - desmonta.achados
+  - threat.technique.id
+falsepositives:
+  - Ferramentas de segurança e instaladores sem assinatura
+level: medium

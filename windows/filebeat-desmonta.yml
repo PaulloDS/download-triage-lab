@@ -1,0 +1,21 @@
+# Envia os eventos do "desmonta watch" para o Elastic (mesmo stack do Elastic Threat Hunting Lab).
+# Uso: copie o bloco filebeat.inputs para o seu filebeat.yml e ajuste o caminho.
+filebeat.inputs:
+  - type: filestream
+    id: desmonta-triagem
+    paths:
+      - C:\desmonta\desmonta-eventos.ndjson
+      - /opt/desmonta/desmonta-eventos.ndjson
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+    fields_under_root: true
+    fields:
+      data_stream.dataset: desmonta.triagem
+
+# Consultas KQL úteis no Kibana (Discover):
+#   event.module : "desmonta" and event.risk_score >= 60
+#   event.module : "desmonta" and threat.technique.id : "T1027*"
+#   event.module : "desmonta" and desmonta.achados : *XOR*

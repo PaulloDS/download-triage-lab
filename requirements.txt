@@ -1,0 +1,6 @@
+pefile>=2023.2.7        # análise de executáveis PE
+yara-python>=4.5        # regras YARA
+oletools>=0.60          # macros VBA (olevba)
+pycdlib>=1.14           # abrir imagens ISO
+py7zr>=0.21             # abrir arquivos 7z
+pytest>=8               # testes

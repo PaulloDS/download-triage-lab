@@ -1,0 +1,21 @@
+title: Arquivo com dupla extensão gravado no disco
+id: 1bb3450b-6e8a-4803-afbc-2a5c8875d023
+status: experimental
+description: >
+  Criação de arquivos como fatura.pdf.exe ou curriculo.docx.lnk — disfarce clássico de
+  executável (Sysmon Event ID 11). Corresponde à amostra 02 e 13 do laboratório.
+author: Paulo Douglas
+date: 2026-12-14
+tags:
+  - attack.defense-evasion
+  - attack.t1036.007
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|re: '(?i)\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|txt|mp4|zip|rar)\s*\.(exe|scr|com|pif|bat|cmd|js|jse|vbs|vbe|hta|lnk|ps1|wsf|msi)$'
+  condition: selection
+falsepositives:
+  - Muito raros
+level: high
