@@ -21,7 +21,8 @@ Ela desmonta qualquer download até os bytes, encontra o que está **escondido o
 [Comandos](#-comandos) ·
 [Amostras](#-laboratório-com-amostras-inertes) ·
 [SOC](#-do-arquivo-ao-alerta-no-siem) ·
-[Apostila](#-apostila-15-capítulos--6-laboratórios)
+[Apostila](#-apostila-15-capítulos--6-laboratórios) ·
+[**Para empresas**](#-para-empresas-triagem-como-serviço)
 
 </div>
 
@@ -79,6 +80,13 @@ python3 -m desmonta scan samples/geradas
 
 # 4. Relatório visual
 python3 -m desmonta scan samples/geradas --html relatorio.html
+```
+
+Ou instale como pacote (modo editável, para as regras YARA serem encontradas):
+
+```bash
+pip install -e ".[completo]"
+desmonta scan samples/geradas
 ```
 
 Requer **Python 3.10+**. As dependências (`pefile`, `yara-python`, `oletools`, `pycdlib`, `py7zr`) são opcionais uma a uma: se alguma faltar, o Desmonta avisa e segue com o resto.
@@ -346,6 +354,26 @@ Complementa o Desmonta com o que só o Windows sabe responder:
 
 ---
 
+## 💼 Para empresas: triagem como serviço
+
+O Desmonta é aberto para quem quer aprender e analisar por conta própria. Para empresas que preferem **ter alguém olhando**, existe o serviço:
+
+| | |
+|---|---|
+| **Como funciona** | A equipe encaminha o e-mail ou arquivo suspeito para um endereço de triagem e recebe, em poucas horas, um laudo em PDF: pode abrir ou não, e por quê |
+| **O laudo** | Linguagem simples para quem recebeu o e-mail + anexo técnico para a TI |
+| **Todo mês** | Relatório com os laudos emitidos e as ameaças barradas |
+| **Privacidade** | Nada é executado e nenhum arquivo do cliente vai para serviços públicos; tratamento conforme a LGPD |
+| **Começar** | Piloto gratuito de 30 dias |
+
+O serviço usa o **Desmonta Pro**, a camada comercial (privada) que acrescenta laudo para cliente, triagem automática de caixa de e-mail com análise de remetente falsificado (SPF, DKIM, DMARC, Reply-To), controle por cliente e relatório mensal. Técnicos de TI e prestadores que queiram oferecer a triagem com a própria marca podem licenciar o Pro.
+
+📩 **Contato:** paulosch14@gmail.com · [LinkedIn](https://www.linkedin.com/in/paulo-douglas)
+
+> 🎓 **Curso em preparação:** *Desmontando Downloads*, com aulas em vídeo, malware real comentado e golpes brasileiros (boleto, NF-e, trojans bancários). A apostila continua gratuita. Para entrar na lista de pré-venda, mande uma mensagem no LinkedIn.
+
+---
+
 ## 🗂️ Estrutura do projeto
 
 ```text
@@ -369,6 +397,7 @@ download-triage-lab/
 ├── case-studies/                saídas reais da ferramenta
 ├── templates/                   modelo de relatório de análise
 ├── tests/                       16 testes (pytest)
+├── pyproject.toml               instalação via pip (comando `desmonta`)
 └── docs/
     ├── APOSTILA.md              apostila completa
     └── assets/                  imagens, GIFs e vídeo

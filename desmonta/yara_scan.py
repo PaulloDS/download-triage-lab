@@ -11,7 +11,10 @@ try:
 except ImportError:  # pragma: no cover
     yara = None
 
-DEFAULT_RULES = Path(__file__).resolve().parent.parent / "rules" / "yara"
+import os
+
+# Ordem: variável DESMONTA_REGRAS > pasta rules/yara do repositório (instalação editável)
+DEFAULT_RULES = Path(os.environ.get("DESMONTA_REGRAS") or Path(__file__).resolve().parent.parent / "rules" / "yara")
 
 
 class YaraScanner:

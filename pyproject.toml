@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desmonta"
+version = "1.0.0"
+description = "Triagem estática de downloads: engenharia reversa + SOC"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Paulo Douglas" }]
+dependencies = []
+
+[project.optional-dependencies]
+completo = ["pefile>=2023.2.7", "yara-python>=4.5", "oletools>=0.60", "pycdlib>=1.14", "py7zr>=0.21"]
+
+[project.scripts]
+desmonta = "desmonta.cli:main"
+
+[tool.setuptools]
+packages = ["desmonta", "desmonta.analyzers"]
